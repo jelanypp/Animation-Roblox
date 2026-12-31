@@ -1,0 +1,46 @@
+{
+  "title": "Cerita Desa Jelan",
+  "skill": "Roblox-jelanstyle",
+  "aspect_ratio": "9:16",
+  "story_type": "STORY",
+  "genre": "komedi-petualangan",
+  "duration_seconds": 90,
+  "fps_target": 60,
+  "resolution_target": "1080x1920",
+  "language": "Bahasa Indonesia",
+  "subtitles": true,
+  "character": {
+    "reference": "assets/references/jelan-character-reference.png",
+    "identity_lock": "spiky black hair, half-lidded expressive eyes, black short-sleeve shirt, black cargo pants, black-and-white sneakers, blocky Roblox-inspired proportions"
+  },
+  "visual_style": "bright polished Roblox-inspired full 3D world with Blender-like cinematic lighting and shadows",
+  "scenes": [
+    {
+      "id": 1,
+      "duration": 8,
+      "shot": "Wide aerial establishing",
+      "environment": "Bright tropical village in full 3D, tiled-roof houses, palm trees, dirt road, distant green mountain, blue sky and soft clouds",
+      "character_action": "Small Jelan avatar walks along the village road with natural alternating steps and arm swing",
+      "camera": "High wide establishing view, gentle crane down then slow dolly toward the road",
+      "narration": "Pagi itu, desa terlihat tenang seperti biasanya."
+    },
+    {
+      "id": 2,
+      "duration": 9,
+      "shot": "Medium tracking",
+      "environment": "Village house frontage with detailed wood, windows, roof tiles, plants and ground contact shadows",
+      "character_action": "Jelan walks toward camera, stops naturally, shifts weight and looks to the side",
+      "camera": "Eye-level 35mm-equivalent tracking shot, smooth ease-in and ease-out",
+      "narration": "Sampai sebuah kejadian aneh membuat semua warga berkumpul."
+    },
+    {
+      "id": 3,
+      "duration": 8,
+      "shot": "Close-up reaction",
+      "environment": "Same village frontage, background depth of field and consistent daylight",
+      "character_action": "Jelan raises eyebrows, turns head, then reacts with a surprised expression while keeping the same face and outfit",
+      "camera": "Controlled push-in to medium close-up, no sudden zoom",
+      "narration": "Dan Jelan baru sadar, masalahnya ternyata jauh lebih besar."
+    }
+  ]
+}

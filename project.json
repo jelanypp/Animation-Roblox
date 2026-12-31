@@ -1,0 +1,59 @@
+{
+  "title": "Peternakan Kacang — Visual Reference Demo",
+  "skill": "Roblox-jelanstyle",
+  "aspect_ratio": "9:16",
+  "story_type": "STORY",
+  "genre": "komedi-petualangan",
+  "duration_seconds": 60,
+  "fps_target": 60,
+  "resolution_target": "1080x1920",
+  "language": "Bahasa Indonesia",
+  "subtitles": true,
+  "character": {
+    "reference": "",
+    "identity_lock": "Use a newly designed Roblox-inspired protagonist for this demo. Do not reproduce a private/personal avatar; keep the new character consistent across shots."
+  },
+  "visual_style": "high-quality colorful Roblox-inspired full 3D farm world, cinematic lighting, detailed vegetation, warm daylight, smooth natural animation",
+  "scenes": [
+    {
+      "id": 1,
+      "duration": 8,
+      "shot": "Wide establishing shot",
+      "environment": "Colorful 3D tropical peanut farm, green crop rows, wooden fence, distant mountain, blue sky and soft clouds; use the supplied farm references for environment and composition.",
+      "character_action": "A newly designed blocky Roblox-inspired farmer stands in front of the farm sign and gestures naturally; do not copy a personal avatar.",
+      "camera": "Wide eye-level framing, gentle crane down and slow dolly-in with smooth easing.",
+      "narration": "Selamat datang di peternakan kacang paling unik di desa ini.",
+      "audio": [
+        "soft tropical farm ambience",
+        "birds",
+        "light footsteps"
+      ]
+    },
+    {
+      "id": 2,
+      "duration": 8,
+      "shot": "Medium character shot",
+      "environment": "Same farm entrance and sign, consistent crop rows, fence, mountain, lighting, and prop placement.",
+      "character_action": "The protagonist raises one arm while speaking; natural shoulder motion, hand gesture, subtle body weight shift, stable face and outfit.",
+      "camera": "Medium shot with a slow controlled push-in; maintain screen direction and framing continuity.",
+      "narration": "Di sini, setiap kacang punya tingkah yang tidak biasa.",
+      "audio": [
+        "leaf rustle",
+        "soft comedic musical accent"
+      ]
+    },
+    {
+      "id": 3,
+      "duration": 8,
+      "shot": "Character and peanut mascots",
+      "environment": "Same farm path with several cute peanut mascots arranged at different depths; detailed 3D grass and grounded shadows.",
+      "character_action": "Peanut mascots wave and bounce gently while the protagonist reacts with a surprised expression; no clipping or intersecting geometry.",
+      "camera": "Medium-wide tracking move, smooth ease-in and ease-out, keep all subjects readable.",
+      "narration": "Masalahnya, mereka semua ingin jadi manajer peternakan.",
+      "audio": [
+        "small mascot footsteps",
+        "playful original sound effects"
+      ]
+    }
+  ]
+}

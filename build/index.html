@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roblox-jelanstyle Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#080d12;--panel:#111b25;--line:#2c4050;--muted:#9eb1c0;--ink:#edf5fb;--accent:#77d3b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#17413d 0,transparent 40%),linear-gradient(145deg,#080d12,#101923);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:26px 17px 55px}.hero,.panel{border:1px solid var(--line);border-radius:18px;background:#111b25ed;padding:20px}.hero{padding:29px;background:linear-gradient(130deg,#173b39,#14202b)}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:9px 0}p,small{color:var(--muted)}
+.pills span{display:inline-block;border:1px solid #52736f;border-radius:99px;padding:5px 10px;margin:4px 4px 0 0;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:15px 0}.wide{grid-column:1/-1}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}input,select,textarea{width:100%;padding:11px;background:#09121a;border:1px solid #354b5c;border-radius:10px;color:var(--ink);font:inherit}textarea{min-height:95px}
+button{border:1px solid #81d8ba;background:#8de0c2;color:#071711;padding:11px 15px;border-radius:10px;font-weight:750;cursor:pointer}.secondary{background:#182936;color:var(--ink);border-color:var(--line)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}#output{white-space:pre-wrap;background:#080f16;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:170px;font:13px/1.6 ui-monospace,monospace}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.refs img{width:100%;height:240px;object-fit:contain;background:#05090d;border:1px solid var(--line);border-radius:12px}.refs video{width:100%;height:240px;object-fit:contain;background:#05090d;border:1px solid var(--line);border-radius:12px}.check{display:flex;gap:10px;align-items:center}.check input{width:auto}
+footer{margin-top:20px;font-size:12px;color:#81939e}
+@media(max-width:650px){.grid,.refs{grid-template-columns:1fr}.wide{grid-column:auto}.refs img,.refs video{height:210px}}
+</style></head><body><main>
+<section class="hero"><div class="eyebrow">Jelan original character · 3D animation studio</div><h1>Roblox-jelanstyle</h1>
+<p>Bangun cerita animasi Roblox-style dengan karakter Jelan, dunia 3D sinematik, kamera smooth, lighting terang, sound design dan subtitle.</p>
+<div class="pills"><span>Full 3D environment</span><span>Blender-like finish</span><span>60fps target</span><span>License by Jelan</span></div></section>
+<section class="grid">
+<div class="panel"><label>Judul proyek</label><input id="title" value="Peternakan Kacang — Visual Reference Demo"></div>
+<div class="panel"><label>Rasio</label><select id="ratio"><option value="9:16" selected>9:16 — 1080 × 1920</option><option value="16:9">16:9 — 1920 × 1080</option></select></div>
+<div class="panel"><label>Jenis cerita</label><select id="type"><option>STORY</option><option>KOMEDI</option><option>PETUALANGAN</option><option>HOROR</option><option>KISAH NYATA</option></select></div>
+<div class="panel"><label>Durasi (detik)</label><input id="duration" type="number" min="10" value="60"></div>
+<div class="panel wide"><label>Ide cerita</label><textarea id="premise">Jelan menjalani hari biasa di desa 3D, sampai kejadian tak terduga mengubah suasana.</textarea></div>
+<div class="panel"><label>Target render</label><select id="quality"><option>HD 1080p</option><option>4K UHD jika didukung renderer</option></select></div>
+<div class="panel"><label>Frame rate</label><select id="fps"><option>60fps target</option><option>30fps</option><option>24fps cinematic</option></select></div>
+<div class="panel wide"><label class="check"><input id="subs" type="checkbox" checked> Subtitle Bahasa Indonesia aktif</label><label class="check"><input id="audio" type="checkbox" checked> Musik, ambience, voice-over dan SFX</label><label class="check"><input id="collision" type="checkbox" checked> Wajib cek collision / no clipping</label></div>
+</section>
+<section class="panel"><label>Referensi bawaan</label><div class="refs">
+<div><img src="assets/references/jelan-character-reference.png" alt="Jelan character sheet"><small>Character identity reference</small></div>
+<div><video src="assets/references/animation-video-reference.mp4" controls preload="metadata"></video><small>Motion and visual reference</small></div>
+</div><small>Gunakan karakter sheet sebagai identitas utama. Gunakan video untuk referensi staging, pacing, framing dan dunia Roblox 3D.</small></section>
+<div class="actions"><button onclick="buildBrief()">Buat production brief</button><button class="secondary" onclick="copyBrief()">Salin prompt</button><button class="secondary" onclick="downloadJSON()">Export JSON</button></div>
+<section class="panel"><label>Production brief</label><div id="output"></div></section>
+<footer>License by Jelan · Local brief builder. This page does not render 3D/video/audio on its own.</footer>
+</main><script>
+const $=id=>document.getElementById(id);
+function data(){return {title:$('title').value,aspect_ratio:$('ratio').value,story_type:$('type').value,duration_seconds:Number($('duration').value),premise:$('premise').value,quality:$('quality').value,fps:$('fps').value,subtitles:$('subs').checked,audio:$('audio').checked,collision_check:$('collision').checked,character_reference:'assets/references/jelan-character-reference.png',video_reference:'assets/references/animation-video-reference.mp4'};}
+function buildBrief(){let d=data(),res=d.aspect_ratio==='9:16'?'1080x1920':'1920x1080';$('output').textContent=`PROJECT: ${d.title}\nFORMAT: ${d.aspect_ratio} (${res})\nTYPE: ${d.story_type}\nDURATION: ${d.duration_seconds}s\nQUALITY: ${d.quality}\nFPS: ${d.fps}\nSTORY IDEA: ${d.premise}\n\nCHARACTER LOCK:\nUse Jelan's supplied character sheet as the exact identity source: spiky black hair, half-lidded eyes, black short-sleeve shirt, black cargo pants, black-and-white sneakers, blocky Roblox proportions. Do not redesign.\n\nVISUAL / 3D:\nBuild a complete 3D Roblox-inspired location, not a flat background. Blender-like materials, bright global illumination, contact shadows, ambient occlusion, clean anti-aliasing, detailed props, depth and consistent sunlight.\n\nANIMATION:\nSmooth natural walk cycle, planted feet, weight shift, arm swing, head turns, anticipation, follow-through and settle. Use controlled camera dolly, tracking, orbit and zoom with smooth easing. Maintain character identity and spatial continuity.\n\nPHYSICS / COLLISION:\nNo mesh clipping, wall penetration, foot sliding, floating, floor sinking, props passing through bodies, or teleporting. Use collision proxies/constraints when supported and inspect every shot.\n\nAUDIO: ${d.audio?'Original music, ambience, voice-over, foley and timed SFX.':'Audio not requested.'}\nSUBTITLES: ${d.subtitles?'Bahasa Indonesia, readable safe margins, draft SRT timed to narration.':'Off.'}\nCOLLISION QA: ${d.collision_check?'Required for every shot.':'Not selected.'}\n\nIMPORTANT: 60fps and 4K are targets only; do not claim native output unless renderer actually supports it.`;return $('output').textContent;}
+async function copyBrief(){let t=$('output').textContent||buildBrief();try{await navigator.clipboard.writeText(t);alert('Prompt disalin.')}catch(e){alert('Clipboard tidak tersedia; salin teks secara manual.');}}
+function downloadJSON(){let b=new Blob([JSON.stringify(data(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='roblox-jelanstyle-project.json';a.click();URL.revokeObjectURL(a.href);}
+buildBrief();
+</script></body></html>

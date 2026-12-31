@@ -1,0 +1,5 @@
+Skill name: Roblox-jelanstyle
+Preferred command: /Roblox-jelanstyle
+
+Fallback prompt:
+Gunakan skill Roblox-jelanstyle. Buat workflow animasi video Roblox-style 3D yang smooth, cinematic, detail, dan berkualitas tinggi. Gunakan reference visual yang tersedia untuk arahan lingkungan dan komposisi. Jika saya memberikan character reference, pertahankan identitas karakter tersebut secara konsisten. Sertakan storyboard, prompt gambar/video, arahan kamera, audio, subtitle, dan quality check.
